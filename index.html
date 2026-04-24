@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidZap – Download Video TikTok & Instagram Tanpa Watermark</title>
+  <meta name="description" content="Download video TikTok, Instagram Reels, dan Facebook tanpa watermark. Gratis, cepat, tanpa registrasi." />
+  <meta property="og:title" content="VidZap – Download Video Tanpa Watermark" />
+  <meta property="og:description" content="Download TikTok, Instagram, Facebook tanpa watermark. 100% Gratis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NOISE OVERLAY -->
+<div class="noise"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <nav class="nav container">
+    <a href="/" class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">VidZap</span>
+    </a>
+    <div class="nav-links">
+      <a href="#tools">Tools</a>
+      <a href="#faq">FAQ</a>
+      <a href="#panduan">Panduan</a>
+    </div>
+    <div class="lang-badge">🇮🇩 ID</div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-badge">
+      <span class="dot-live"></span>
+      100% Gratis · Tanpa Registrasi · Tanpa Watermark
+    </div>
+    <h1 class="hero-title">
+      Download Video &<br /><em>Audio</em> Tanpa Batas
+    </h1>
+    <p class="hero-sub">
+      Simpan video MP4, audio MP3, dan foto dari TikTok, Instagram & Facebook
+      dalam kualitas HD — dalam hitungan detik.
+    </p>
+
+    <!-- DOWNLOADER CARD -->
+    <div class="downloader-card" id="downloader">
+
+      <!-- TOP ROW: platform tabs + mode toggle -->
+      <div class="card-top-row">
+        <div class="platform-tabs">
+          <button class="tab active" data-platform="tiktok">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tiktok/tiktok-original.svg" width="18" onerror="this.style.display='none'" />
+            TikTok
+          </button>
+          <button class="tab" data-platform="instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+            Instagram
+          </button>
+          <button class="tab" data-platform="facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </button>
+        </div>
+
+        <!-- MODE TOGGLE -->
+        <div class="mode-toggle-wrap">
+          <button class="mode-toggle" id="mode-toggle" title="Switch mode">
+            <span class="mode-label" id="mode-label">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              Bulk Mode
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ═══ SINGLE MODE ═══ -->
+      <div id="single-mode">
+        <div class="input-row">
+          <div class="input-wrapper">
+            <span class="input-icon">🔗</span>
+            <input type="url" id="url-input" class="url-input"
+              placeholder="Paste link video di sini..."
+              autocomplete="off" spellcheck="false" />
+            <button class="paste-btn" id="paste-btn" title="Paste dari clipboard">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="2" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <button class="download-btn" id="download-btn">
+            <span class="btn-text">Download</span>
+            <span class="btn-icon">↓</span>
+          </button>
+        </div>
+        <div class="result-area" id="result-area" style="display:none"></div>
+
+        <!-- FORMAT CHOICES (single mode) -->
+        <div class="format-row" id="single-format-row">
+          <label class="format-option active">
+            <input type="radio" name="format" value="mp4" checked />
+            <span>🎬 MP4 Video</span>
+          </label>
+          <label class="format-option">
+            <input type="radio" name="format" value="mp3" />
+            <span>🎵 MP3 Audio</span>
+          </label>
+          <label class="format-option">
+            <input type="radio" name="format" value="photo" />
+            <span>🖼️ Foto/ZIP</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- ═══ BULK MODE ═══ -->
+      <div id="bulk-mode" style="display:none">
+        <div class="bulk-header">
+          <p class="bulk-hint">Masukkan satu link per baris — bisa campur TikTok, Instagram, Facebook</p>
+          <div class="bulk-actions-top">
+            <button class="bulk-paste-all-btn" id="bulk-paste-btn">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="2" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Paste
+            </button>
+            <button class="bulk-clear-btn" id="bulk-clear-btn">✕ Hapus Semua</button>
+          </div>
+        </div>
+
+        <textarea
+          id="bulk-textarea"
+          class="bulk-textarea"
+          placeholder="https://www.tiktok.com/@user/video/123&#10;https://www.instagram.com/reel/abc&#10;https://www.facebook.com/watch/?v=456&#10;..."
+          rows="5"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="bulk-counter" id="bulk-counter">0 link terdeteksi</div>
+
+        <!-- FORMAT + DOWNLOAD ROW -->
+        <div class="bulk-bottom-row">
+          <div class="format-row" id="bulk-format-row">
+            <label class="format-option active">
+              <input type="radio" name="bulk-format" value="mp4" checked />
+              <span>🎬 MP4</span>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="bulk-format" value="mp3" />
+              <span>🎵 MP3</span>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="bulk-format" value="photo" />
+              <span>🖼️ Foto</span>
+            </label>
+          </div>
+          <button class="download-btn bulk-download-btn" id="bulk-download-btn" disabled>
+            <span class="btn-text">Download Semua</span>
+            <span class="btn-icon">↓</span>
+          </button>
+        </div>
+
+        <!-- BULK PROGRESS -->
+        <div class="bulk-progress-wrap" id="bulk-progress-wrap" style="display:none">
+          <div class="bulk-progress-bar-outer">
+            <div class="bulk-progress-bar-inner" id="bulk-progress-bar"></div>
+          </div>
+          <div class="bulk-progress-text" id="bulk-progress-text">0 / 0</div>
+        </div>
+
+        <!-- BULK QUEUE LIST -->
+        <div class="bulk-queue" id="bulk-queue"></div>
+      </div>
+
+      <!-- STATUS BAR -->
+      <div class="platform-status">
+        <span class="status-item active">✅ TikTok</span>
+        <span class="status-item active">✅ Instagram</span>
+        <span class="status-item active">✅ Facebook</span>
+        <span class="status-item soon">🔜 YouTube</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS SECTION -->
+<section class="tools-section" id="tools">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">SEMUA TOOLS</p>
+      <h2 class="section-title">Satu Tempat untuk<br />Semua Kebutuhan</h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card active">
+        <div class="tool-icon-wrap">
+          <span class="tool-icon">⬇️</span>
+        </div>
+        <h3>Download Video & Audio</h3>
+        <p>Download video MP4, audio MP3, dan foto dari TikTok, Instagram & Facebook</p>
+        <ul class="tool-features">
+          <li>MP4 Video HD</li>
+          <li>MP3 Audio</li>
+          <li>Foto Slideshow (ZIP)</li>
+          <li>No Watermark</li>
+        </ul>
+        <a href="#downloader" class="tool-cta">Gunakan Tool →</a>
+      </div>
+      <div class="tool-card coming-soon">
+        <div class="tool-icon-wrap">
+          <span class="tool-icon">💬</span>
+        </div>
+        <div class="soon-badge">Segera Hadir</div>
+        <h3>Auto Subtitle</h3>
+        <p>Generate subtitle otomatis dari video dalam Bahasa Indonesia & English</p>
+        <ul class="tool-features">
+          <li>Bahasa Indonesia</li>
+          <li>English</li>
+          <li>Auto-transcribe</li>
+          <li>Format SRT</li>
+        </ul>
+      </div>
+      <div class="tool-card coming-soon">
+        <div class="tool-icon-wrap">
+          <span class="tool-icon">🗜️</span>
+        </div>
+        <div class="soon-badge">Segera Hadir</div>
+        <h3>Compress Video</h3>
+        <p>Kompres video online tanpa kehilangan kualitas visual</p>
+        <ul class="tool-features">
+          <li>Ukuran kecil</li>
+          <li>Kualitas terjaga</li>
+          <li>Proses cepat</li>
+          <li>Multi format</li>
+        </ul>
+      </div>
+      <div class="tool-card coming-soon">
+        <div class="tool-icon-wrap">
+          <span class="tool-icon">🔄</span>
+        </div>
+        <div class="soon-badge">Segera Hadir</div>
+        <h3>Convert Format</h3>
+        <p>Konversi video ke berbagai format: MP4, MP3, AVI, dan lainnya</p>
+        <ul class="tool-features">
+          <li>MP4</li>
+          <li>MP3</li>
+          <li>AVI</li>
+          <li>Semua format</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SECTION -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">KENAPA VIDZAP</p>
+      <h2 class="section-title">Lebih Cepat, Lebih Aman,<br />Lebih Mudah</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>Tanpa Aplikasi</h3>
+        <p>Tidak perlu install apapun. Langsung pakai lewat browser di HP atau PC.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>100% Gratis</h3>
+        <p>Tidak ada biaya tersembunyi, tidak perlu registrasi, tidak ada subscription.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>Privasi Terjamin</h3>
+        <p>Video tidak disimpan di server kami. Auto-delete 5 detik setelah download selesai.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h3>Multi Platform</h3>
+        <p>TikTok, Instagram, Facebook — dan YouTube segera hadir!</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <h3>Kualitas HD</h3>
+        <p>Download video hingga 1080p dan Instagram hingga 4K tanpa kompresi.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <h3>Tanpa Batas</h3>
+        <p>Tidak ada batasan jumlah video per hari. Download sepuasnya, kapanpun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO -->
+<section class="howto-section" id="panduan">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">PANDUAN</p>
+      <h2 class="section-title">Cara Download dalam<br />3 Langkah</h2>
+    </div>
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Salin Link Video</h3>
+          <p>Buka TikTok, Instagram, atau Facebook. Tap tombol <strong>Share → Copy Link</strong> pada video yang ingin didownload.</p>
+        </div>
+      </div>
+      <div class="step-arrow">↓</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Paste di VidZap</h3>
+          <p>Kunjungi VidZap, pilih platform yang sesuai, lalu paste link ke kolom input dan pilih format (MP4 / MP3 / Foto).</p>
+        </div>
+      </div>
+      <div class="step-arrow">↓</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Klik Download</h3>
+          <p>Klik tombol <strong>Download</strong> dan video akan tersimpan di perangkat kamu dalam hitungan detik.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">FAQ</p>
+      <h2 class="section-title">Pertanyaan yang<br />Sering Ditanyakan</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Bagaimana cara download video TikTok tanpa watermark? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Salin link video TikTok → Paste ke VidZap → Klik Download. Video akan langsung terunduh dalam kualitas HD tanpa watermark TikTok.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah VidZap 100% gratis? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Ya! VidZap sepenuhnya gratis, tanpa biaya tersembunyi, tanpa registrasi, dan tanpa subscription. Semua fitur bisa digunakan bebas tanpa batas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Platform apa saja yang didukung? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Saat ini mendukung TikTok (video & slideshow), Instagram (Posts, Reels, IGTV), dan Facebook (video posts). YouTube akan segera hadir.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah video tersimpan di server? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Tidak. File otomatis dihapus dari server kami dalam 5 detik setelah download selesai. Privasi pengguna adalah prioritas utama kami.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Bisakah download foto/slideshow TikTok? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Ya! VidZap mendukung TikTok slideshow foto. Bisa download semua foto sebagai ZIP, convert ke video MP4 dengan musik, atau download musiknya saja sebagai MP3.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah bisa digunakan di iPhone? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Tentu! VidZap kompatibel dengan semua perangkat iOS. Buka TikTok → Share → Copy Link → Buka Safari → Kunjungi VidZap → Paste & Download. Tidak perlu install aplikasi tambahan.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Berapa batas ukuran video yang bisa didownload? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Tidak ada batasan ukuran! TikTok hingga 1080p HD, Instagram Reels hingga 4K, Facebook video hingga kualitas original.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="container cta-inner">
+    <h2>Siap Download Video Favoritmu?</h2>
+    <p>Gratis selamanya. Tanpa daftar. Langsung pakai.</p>
+    <a href="#downloader" class="cta-btn">Download Sekarang ↓</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">VidZap</span>
+    </div>
+    <div class="footer-links">
+      <a href="privacy.html">Kebijakan Privasi</a>
+      <a href="terms.html">Syarat & Ketentuan</a>
+      <a href="contact.html">Kontak</a>
+    </div>
+    <p class="footer-copy">© 2026 VidZap. Dibuat dengan ❤️ di Indonesia.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
